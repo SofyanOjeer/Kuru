@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anymiru - Découvrir</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Découvrir</h1>
+      <div>
+        <a href="/bibliotheque.html">Ma Bibliothèque</a>
+        &nbsp;|&nbsp;
+        <a href="/login.html">Compte</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="searchForm" style="display:flex; gap:.75rem; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="q" placeholder="Rechercher (ex: Parasyte)">
+        <input type="number" id="year" placeholder="Année" min="1970" max="2099" style="width:120px;">
+        <select id="genre" style="min-width:160px;">
+          <option value="">Tous genres</option>
+          <option>Action</option>
+          <option>Adventure</option>
+          <option>Comedy</option>
+          <option>Drama</option>
+          <option>Fantasy</option>
+          <option>Horror</option>
+          <option>Mystery</option>
+          <option>Romance</option>
+          <option>Sci-Fi</option>
+          <option>Slice of Life</option>
+          <option>Sports</option>
+          <option>Supernatural</option>
+          <option>Thriller</option>
+        </select>
+
+        <div style="display:flex; flex-direction:column;">
+          <label>Note min: <span id="minScoreLbl">0.0</span></label>
+          <input type="range" id="minScore" min="0" max="10" step="0.1" value="0">
+        </div>
+        <div style="display:flex; flex-direction:column;">
+          <label>Note max: <span id="maxScoreLbl">10.0</span></label>
+          <input type="range" id="maxScore" min="0" max="10" step="0.1" value="10">
+        </div>
+
+        <div style="display:flex; flex-direction:column; min-width:220px;">
+          <label>Épisodes ≤ <span id="epsLbl">0</span></label>
+          <input type="range" id="epsMax" min="0" max="6" step="1" value="0" list="epsTicks">
+          <datalist id="epsTicks">
+            <option value="0" label="0+"></option>
+            <option value="1" label="12+"></option>
+            <option value="2" label="24+"></option>
+            <option value="3" label="50+"></option>
+            <option value="4" label="75+"></option>
+            <option value="5" label="100+"></option>
+            <option value="6" label="150+"></option>
+          </datalist>
+        </div>
+
+        <button type="button" id="logoutBtn" title="Déconnexion">Déconnexion</button>
+        <span id="info"></span>
+      </form>
+    </div>
+
+    <br>
+    <div id="grid" class="grid"></div>
+
+    <br>
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+      <button id="prevBtn">◀ Précédent</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn">Suivant ▶</button>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close">✖</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/js/animes.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anymiru - Connexion / Inscription</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Anymiru</h1>
+    <div class="card">
+      <h2>Connexion</h2>
+      <form id="loginForm">
+        <div>
+          <label>Email</label><br>
+          <input type="email" name="email" required>
+        </div>
+        <div>
+          <label>Mot de passe</label><br>
+          <input type="password" name="password" minlength="6" required>
+        </div>
+        <button type="submit">Se connecter</button>
+        <span id="loginMsg"></span>
+      </form>
+    </div>
+    <br>
+    <div class="card">
+      <h2>Inscription</h2>
+      <form id="registerForm">
+        <div>
+          <label>Pseudo</label><br>
+          <input type="text" name="pseudo" maxlength="40" required>
+        </div>
+        <div>
+          <label>Email</label><br>
+          <input type="email" name="email" required>
+        </div>
+        <div>
+          <label>Mot de passe</label><br>
+          <input type="password" name="password" minlength="6" required>
+        </div>
+        <button type="submit">Créer un compte</button>
+        <span id="registerMsg"></span>
+      </form>
+    </div>
+    <p>Ensuite, allez sur <a href="/animes.html">la page des animes</a>.</p>
+  </div>
+  <script src="/js/login.js"></script>
+</body>
+</html>
